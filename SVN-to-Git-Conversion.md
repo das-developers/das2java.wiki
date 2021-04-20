@@ -164,7 +164,7 @@ git push -u origin original
 ```
 # Files
 
-The following rules files provided the input and output paths for svn-all-fast-export.
+The following files provided the input and output rules for svn-all-fast-export.
 
 ## dasCore.rules
 ```python
