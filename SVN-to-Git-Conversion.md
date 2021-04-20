@@ -5,7 +5,8 @@ KDE project and due to fact that git uses universally unique tags.
 
 Here's the recipe that was followed for the conversion process.
 
-## Get svn-all-fast-export tool
+## Setup the svn-all-fast-export tool
+
 Get the svn-all-fast-export tool and read about it: 
 ```bash
 apt install svn-get-all-fast-export
@@ -61,7 +62,7 @@ cwp  Chris Piker <cpiker@users.noreply.github.com>
 ```
 and so on.
 
-## Writing the Rules Files
+## Writing the Path Map Rules
 
 Follow the source paths as they move around the repository back to the original location
 at revision 8.  This involves many commands like:
@@ -99,11 +100,11 @@ git config --local --bool core.bare false
 git reset --hard
 git repack -a -d -f --window=250 --depth=250
 ```
-Repacking git repositories created by svn-all-fast-export is **essential** for
-better performance down the road.  The size of repository can be collapsed
+Repacking git repositories created by svn-all-fast-export is **essential for
+better performance** down the road.  The size of repository can be collapsed
 by *half or more*.
 
-Next run the rules file on the autoplot SVN repository.  Again this is the
+Next run the rules file on the Autoplot SVN repository.  Again this is the
 actual repository as rsync'ed from SourceForge, *not* a working copy.  The
 rules file referenced in this command is provided at bottom of this page.
 
@@ -111,7 +112,7 @@ rules file referenced in this command is provided at bottom of this page.
 svn-all-fast-export --identity-map=authors.txt --rules=QDataSet.rules \
   --stats --add-metadata --dry-run ap_svn_repo
 ```
-Now turn it into a standard git repoistory and repack the deltas:
+Now turn it into a standard git repository and repack the deltas:
 ```bash
 cd qdataset
 mkdir .git
