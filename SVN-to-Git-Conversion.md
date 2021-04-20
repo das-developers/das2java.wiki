@@ -5,7 +5,7 @@ KDE project and due to fact that git uses universally unique tags.
 
 Here's the recipe that was followed for the conversion process.
 
-## Setup the svn-all-fast-export tool
+## Setting up the svn-all-fast-export Tool
 
 Get the svn-all-fast-export tool and read about it: 
 ```bash
@@ -15,7 +15,7 @@ man svn-get-all-fast-export
 if the package is not available from your distribution clone the svn-all-fast-export
 git repository and build it from source.
 
-## Rsync the raw SVN repositories
+## Downloading the Raw SVN Repositories
 
 Get a copy of the server files using rsync. Don't use the same name for the
 output directory that any of the new repos may use.  The `--delete` option
@@ -29,7 +29,7 @@ ssh -t USER@shell.sourceforge.net create
 rsync -avP --delete USER@shell.sourceforge.net:/home/svn/p/autoplot/code/ ./ap_svn_repo/
 ```
 
-## Creating the Authors Map
+## Creating the Author Map
 
 Make an authors file for all commits to a given branch. 
 **NOTE:** All paths given after /das2_svn_repo/ below are repository paths and have
