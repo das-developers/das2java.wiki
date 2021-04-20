@@ -1,9 +1,11 @@
 # SVN to Git Conversion
 
-The das2java sources were converted from two different SVN repositories to git while
-retaining history back to 2003.  This was possible thanks to the 
+Das2 java sources were converted from two different SVN repositories into a single
+git repository while retaining history back to 2003.  This was possible thanks to the 
 [svn-all-fast-export](https://github.com/svn-all-fast-export/svn2git) provided by the
-KDE project.  Here's the recipe that was followed for the conversion process.
+KDE project and due to fact that git uses universally unique tags.  
+
+Here's the recipe that was followed for the conversion process.
 
 ## Get svn-all-fast-export tool
 Get the svn-all-fast-export tool and read about it: 
@@ -61,7 +63,7 @@ cwp  Chris Piker <cpiker@users.noreply.github.com>
 ```
 and so on.
 
-# Build the Rules File
+## Writing the Rules Files
 
 Follow the source paths as they move around the repository back to the original location
 at revision 8.  This involves many commands like:
@@ -81,7 +83,7 @@ Keep playing out the logs, jumping to earlier and earlier locations going back
 to the original commit.  The resulting rules files manually created via this
 process are provided at the end of this page.
 
-# Run the rules
+## Running the Rules
 
 Run the rules to create a bare git repository, i.e. one with no working files:
 ```bash
@@ -104,8 +106,8 @@ better performance down the road.  The size of repository can be collapsed
 by *half or more*.
 
 Next run the rules file on the autoplot SVN repository.  Again this is the
-actual as rsync'ed from SourceForge, *not* a working copy.  The rules file
-referenced in this command is provided below as well.
+actual repository as rsync'ed from SourceForge, *not* a working copy.  The
+rules file referenced in this command is provided at bottom of this page.
 
 ```bash
 svn-all-fast-export --identity-map=authors.txt --rules=QDataSet.rules \
@@ -147,21 +149,234 @@ Remove the remote tracking branch that leads to local qdataset repository:
 ```bash
 git branch -r -d qdataset/main
 ```
-# Put it on github
+## Pushing all Branches to Github
 
-The tagline to include after creation:
+Create an **empty** repository on github.com.  Don't add LICENSE or README.md!
+Since the rules files only defined two branches, the following commands push
+everything to github.
 
-The original das2 library.  Provides interactive publication-ready 2-D plotting
-
-
-Delete and recreate das2java github project.  Don't include a README or 
-license just leave it blank.  Then
-
-```
+```bash
 git remote add origin git@github.com:das-developers/das2java.git
 git branch -M main
 git push -u origin main
 git checkout original
 git branch -M original
 git push -u origin original
+```
+# Files
+
+The following rules files provided the input and output paths for svn-all-fast-export.
+
+## dasCore.rules
+```python
+# Rules to convert the dasCore SVN repository to git, using the 
+# svn-all-fast-export tool from the KDE project.
+#
+#
+# dasCore dependencies tree
+#
+#  dasCore  (main)          dasCore  (original)
+#    |                        |     
+#    |- QDataSet              |- (none)
+#    |   |
+#    |   |- dasCoreDatum
+#    |   |- dasCoreUtil
+#    |
+#    |- dasCoreDatum
+#    |- dasCoreUtil
+#    
+#
+# The overall dasCore project went through three major changes
+# 
+# 1. Renaming the source packages: edu.uiowa.physics.pw.das -> org.das2
+#
+# 2. Branching to add a dependency on the QDataSet project
+#
+# 3. Breaking off the util and datum components.
+#
+# The sources that are today (r12058) part of dasCore have moved around
+# the larger SVN repository roughly as follows:
+#
+#  Revision Range    Repo Path                                      Branch
+#  ---------------   --------------------------------------------   ------
+#  r1     -  r4347   dasCore/trunk                                  main
+#                    (big reorg to src/org/das2 ~r4187)
+# 
+#  r4348  -  r6504   dasCore/trunk                                  main
+#  r6505  -  r9324   dasCore/netbeans_trunk                         main
+#
+#    (Maybe add maven main here?)
+#
+#  r9325  - r12056   core/stable/dasCore                            main
+#
+#  r4348  -  r4387   dasCore/branches/community/autoplot/trunk      autoplot
+#  r4388  -  r5032   dasCore/community/autoplot/trunk               autoplot
+#  r5033  -  r5215   dasCore/community/autoplot2010/trunk/dasCore   autoplot
+#  r5216  - r12058   dasCore/community/autoplot2011/trunk/dasCore   autoplot
+#
+#
+# Since the autoplot branch has the most support, it will be displayed as the
+# default branch at github.com
+#
+# The rule-set below thus tracks different paths for different revision 
+# ranges.
+
+create repository das2java
+end repository
+
+# The main branch (which maybe should be called the classic branch?)
+match /dasCore/trunk/
+  min revision 1
+  max revision 4348
+  branch main
+  prefix dasCore/
+  repository das2java
+end match
+
+# The autoplot branch (which receives more testing than the main branch)
+
+match /dasCore/branches/community/autoplot/trunk/
+  min revision 4348
+  max revision 4387
+  branch main
+  prefix dasCore/
+  repository das2java
+end match
+
+match /dasCore/community/autoplot/trunk/
+  min revision 4388  
+  max revision 5032
+  branch main
+  prefix dasCore/
+  repository das2java
+end match
+
+# Starting with the 2010 branches we no longer need a sub directory
+# for dasCore since it's separated out in the repository
+match /dasCore/community/autoplot2010/trunk/
+  min revision 5033
+  max revision 5215
+  branch main
+  repository das2java
+end match
+
+match /dasCore/community/autoplot2011/trunk/
+  min revision 5216
+  branch main
+  repository das2java
+end match
+
+# And the continuation of the original branch
+
+match /dasCore/trunk/
+  min revision 4348
+  max revision 6504
+  branch original
+  prefix dasCore/
+  repository das2java
+end match
+
+match /dasCore/netbeans_trunk/
+  min revision 6505 
+  max revision 9324
+  branch original
+  prefix dasCore/
+  repository das2java
+end match
+
+match /core/stable/dasCore/
+  min revision 9325  
+  branch original
+  prefix dasCore/
+  repository das2java
+end match
+
+# Ignore all the rest of the repo
+match /
+end match
+
+```
+
+## QDataSet.rules
+```python
+# Rules to extract the qdataset project from the autoplot repoitory and convent
+# it co a get repoistory using the svn-all-fast-export tool from the KDE project
+
+create repository qdataset
+end repository
+
+# Only one branch retained in this ruleset, since the focus is on 
+# retaining SVN revision numbers for later tagging
+
+match /autoplot/trunk/QDataSet/
+	repository qdataset
+	branch main
+	prefix QDataSet/
+	min revision 5779
+end match
+
+match /autoplot/trunk/QStream/
+	repository qdataset
+	branch main
+	prefix QStream/
+	min revision 5779
+end match
+
+
+
+match /autoplot/branches/autoplot2010/QDataSet/
+	repository qdataset
+	branch main
+	prefix QDataSet/	
+	max revision 5778
+	min revision 5287
+end match
+
+match /autoplot/branches/autoplot2010/QStream/
+	repository qdataset
+	branch main
+	prefix QStream/	
+	max revision 5778
+	min revision 5287
+end match
+
+
+
+match /autoplot/branches/agu2009/QDataSet/
+	repository qdataset
+	branch main
+	prefix QDataSet/
+	max revision 5286
+	min revision 3784
+end match
+
+match /autoplot/branches/agu2009/QStream/
+	repository qdataset
+	branch main
+	prefix QStream/
+	max revision 5286
+	min revision 3784
+end match
+
+
+
+match /autoplot/trunk/QDataSet/
+	repository qdataset
+	branch main
+	prefix QDataSet/
+	max revision 3783
+	min revision 1
+end match
+
+match /autoplot/trunk/QStream/
+	repository qdataset
+	branch main
+	prefix QStream/
+	max revision 3783
+	min revision 1
+end match
+
+# Ignore all the rest of the repo
+match /
+end match
 ```
