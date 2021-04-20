@@ -122,7 +122,7 @@ git reset --hard
 git repack -a -d -f --window=250 --depth=250
 ```
 
-# Combine the two repositories
+## Combining the Repositories
 
 Git commits are tagged by globally unique hash values.  This means 
 that two different git repositories may be merged while maintaining
