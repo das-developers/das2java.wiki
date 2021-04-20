@@ -1,5 +1,3 @@
-# SVN to Git Conversion
-
 Das2 java sources were converted from two different SVN repositories into a single
 git repository while retaining history back to 2003.  This was possible thanks to the 
 [svn-all-fast-export](https://github.com/svn-all-fast-export/svn2git) provided by the
