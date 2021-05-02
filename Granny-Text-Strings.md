@@ -2,7 +2,7 @@
 Color control strings are added which can modify the graphics context.  And beyond that, Java/Jython codes can be plugged in which allows any customization.
 
 | Code            |      Description     |
-|-----------------|:---------------------|
+|:-----------------|:---------------------|
 | !A | shift up one half line |
 | !B | shift down one half line  (e.g.  !A3!n-!B4!n is 3/4). |
 | !C | newline | 
@@ -15,7 +15,7 @@ Color control strings are added which can modify the graphics context.  And beyo
 | !S | save the current position. |
 | !K | reduce the font size. (Not in IDL's set.) |
 | !! | the exclamation point (!) |
-| !(ext;args) | where ext can be: |
+| !(ext;args) | extension and arguments for the extension, examples follow. |
 | !(color;saddleBrown) | switch to color. |
 | !(painter;codeId;codeArg1) | Plug-in Java code for painting regions. |
 
