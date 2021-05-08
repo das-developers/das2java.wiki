@@ -31,3 +31,13 @@ A table of example control strings and their rendering follows.
 | !(color;SaddleBrown)&amp;#9608;!(color) Brown Points | Unicode block used,<br>to show color<br><a href='http://etetoolkit.org/docs/2.3/_images/svg_colors.png'>SVG Colors</a> | <img src='image/granny/__color_SaddleBrown___9608___color__Brown_Points.png'> |
 | &amp;Delta;M Parameter | HTML Entities <a href='https://unicodelookup.com/#greek/1' target='_blank'>Table</a> | <img src='image/granny/_Delta_M_Parameter.png'> |
 | &amp;#9742; 555-1212 | HTML Entities | <img src='image/granny/__9742__555_1212.png'> |
+
+# Extensions
+These strings are rendered by an object called GrannyTextRenderer, and it allows for custom handlers to
+be plugged in.  For example, you can plug in a code that draws a plot symbol, and then use plot 
+symbols within the strings.  
+
+Here is an Autoplot Jython script showing how this is done, see https://github.com/autoplot/dev/blob/master/rfe/sf/625/latexPainter.jy.
+LaTeXPainter is a GrannyTextRenderer.Painter, which draws content onto the graphics and returns a bounding box showing where the content
+was drawn.  This LaTeXPainter is then created and assigned the painter label "latex", so any time !(painter;latex;...) is found in the
+string, the painter is called upon to paint the content.
