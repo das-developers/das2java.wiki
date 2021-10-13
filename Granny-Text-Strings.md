@@ -31,6 +31,7 @@ A table of example control strings and their rendering follows.
 | !(color;SaddleBrown)&amp;#9608;!(color) Brown Points | Unicode block used,<br>to show color<br><a href='http://etetoolkit.org/docs/2.3/_images/svg_colors.png'>SVG Colors</a> | <img src='image/granny/__color_SaddleBrown___9608___color__Brown_Points.png'> |
 | &amp;Delta;M Parameter | HTML Entities <a href='https://unicodelookup.com/#greek/1' target='_blank'>Table</a> | <img src='image/granny/_Delta_M_Parameter.png'> |
 | &amp;#9742; 555-1212 | HTML Entities | <img src='image/granny/__9742__555_1212.png'> |
+| some &lt;b&gt;Bold&lt;/b&gt; text | Bold text | <img src="image/granny/some_ltbgtBoldltdivbgt_text.png"> | 
 
 # Arbitrary Extensions Using Painters
 These strings are rendered by an object called GrannyTextRenderer, and it allows for custom handlers to
