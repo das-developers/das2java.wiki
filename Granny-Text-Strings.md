@@ -18,6 +18,9 @@ Color control strings are added which can modify the graphics context.  And beyo
 | !(ext;args) | extension and arguments for the extension, examples follow. |
 | !(color;saddleBrown) | switch to color. |
 | !(painter;codeId;codeArg1) | Plug-in Java code for painting regions. |
+| &lt;br&gt; | newline (see also !c) |
+| &lt;b&gt; | bold, &lt;/b&gt; returns. |
+| &lt;i&gt; | italics, &lt;/i&gt; returns. |
 
 A table of example control strings and their rendering follows.
 
