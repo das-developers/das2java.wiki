@@ -56,3 +56,8 @@ Here is an Autoplot Jython script showing how this is done, see https://github.c
 LaTeXPainter is a GrannyTextRenderer.Painter, which draws content onto the graphics and returns a bounding box showing where the content
 was drawn.  This LaTeXPainter is then created and assigned the painter label "latex", so any time !(painter;latex;...) is found in the
 string, the painter is called upon to paint the content.
+
+# To Be Done
+LaTeX rendering is an obvious feature, and is used in both IDL and Python, and has been 
+used in special cases in Autoplot.  There is a pure-Java LaTeX rendering engine, so this
+is quite possible. 
