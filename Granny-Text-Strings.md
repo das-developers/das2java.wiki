@@ -36,6 +36,16 @@ A table of example control strings and their rendering follows.
 | &amp;#9742; 555-1212 | HTML Entities | <img src='image/granny/__9742__555_1212.png'> |
 | some &lt;b&gt;Bold&lt;/b&gt; text | Bold text | <img src="image/granny/some_ltbgtBoldltdivbgt_text.png"> | 
 
+# Standard Painters
+Two standard painters are added to all GrannyTextRenderers.
+| Code            |    Arguments |  Description     |
+|:-----------------|:---------------------|:---------------------|
+|!(painter;psym;boxes;size=0.5em)| arg0 is non, triangles, circles, etc<br>size is ems or pts <br>connect is solid,none,or dots<br>lineThick is line thickness.| Draws a plot symbol at the position |
+|!(painter;img;https://autoplot.org/Logo32.png) | arg0 is the image URL<br>arg1 is the size in em or px. |Draws an image at the position |
+
+# Granny Text Editor
+An editor provides a GUI method for creating text strings.
+
 # Arbitrary Extensions Using Painters
 These strings are rendered by an object called GrannyTextRenderer, and it allows for custom handlers to
 be plugged in.  For example, you can plug in a code that draws a plot symbol, and then use plot 
